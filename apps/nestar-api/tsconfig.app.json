@@ -2,7 +2,8 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "declaration": false,
-    "rootDir": "../..",
+    "incremental": false,
+    "rootDir": "./src",
     "outDir": "../../dist/apps/nestar-api"
   },
   "include": ["src/**/*"],

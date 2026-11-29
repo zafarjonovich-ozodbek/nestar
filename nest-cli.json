@@ -2,9 +2,10 @@
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
   "sourceRoot": "apps/nestar-api/src",
+  "entryFile": "main.js",
   "compilerOptions": {
     "deleteOutDir": true,
-    "builder": "rspack",
+    "builder": "tsc",
     "tsConfigPath": "apps/nestar-api/tsconfig.app.json"
   },
   "monorepo": true,
@@ -13,7 +14,7 @@
     "nestar": {
       "type": "application",
       "root": "apps/nestar-api",
-      "entryFile": "main",
+      "entryFile": "main.js",
       "sourceRoot": "apps/nestar-api/src",
       "compilerOptions": {
         "tsConfigPath": "apps/nestar-api/tsconfig.app.json"
@@ -22,7 +23,7 @@
     "nestar-batch": {
       "type": "application",
       "root": "apps/nestar-batch",
-      "entryFile": "main",
+      "entryFile": "main.js",
       "sourceRoot": "apps/nestar-batch/src",
       "compilerOptions": {
         "tsConfigPath": "apps/nestar-batch/tsconfig.app.json"
