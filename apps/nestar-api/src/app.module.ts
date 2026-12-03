@@ -4,9 +4,9 @@ import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver } from '@nestjs/apollo';
-import { AppResolver } from './app.resolver.js'; //@ts-ignore
-import { ComponentsModule } from './components/components.module'; //@ts-ignore
-import { DatabaseModule } from './database/database.module';
+import { AppResolver } from './app.resolver.js';
+import { ComponentsModule } from './components/components.module.js';
+import { DatabaseModule } from './database/database.module.js';
 
 @Module({
 	imports: [
