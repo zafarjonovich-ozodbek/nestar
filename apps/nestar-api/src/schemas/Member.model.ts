@@ -1,5 +1,5 @@
-import { Schema } from 'mongoose'; // @ts-ignore
-import { MemberAuthType, MemberStatus, MemberType } from '../libs/enums/member.enum';
+import { Schema } from 'mongoose';
+import { MemberAuthType, MemberStatus, MemberType } from '../libs/enums/member.enum.js';
 
 export const MemberSchema = new Schema(
 	{

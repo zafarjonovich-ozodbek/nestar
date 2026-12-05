@@ -1,5 +1,5 @@
-import { Schema } from 'mongoose'; // @ts-ignore
-import { BoardArticleCategory, BoardArticleStatus } from '../libs/enums/board-article.enum';
+import { Schema } from 'mongoose';
+import { BoardArticleCategory, BoardArticleStatus } from '../libs/enums/board-article.enum.js';
 
 const BoardArticleSchema = new Schema(
 	{

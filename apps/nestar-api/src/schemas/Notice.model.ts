@@ -1,5 +1,5 @@
-import mongoose, { Schema } from 'mongoose'; // @ts-ignore
-import { NoticeCategory, NoticeStatus } from '../libs/enums/notice.enum';
+import mongoose, { Schema } from 'mongoose';
+import { NoticeCategory, NoticeStatus } from '../libs/enums/notice.enum.js';
 
 const NoticeSchema = new Schema(
 	{
