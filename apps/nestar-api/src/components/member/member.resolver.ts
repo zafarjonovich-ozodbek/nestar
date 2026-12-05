@@ -20,13 +20,16 @@ export class MemberResolver {
 			throw new InternalServerErrorException(err);
 		}
 	}
-	@Mutation(() => String)
-	public async login(@Args('input') input: LoginInput): Promise<string> {
+
+	@Mutation(() => Member)
+	@UsePipes(ValidationPipe)
+	public async login(@Args('input') input: LoginInput): Promise<Member> {
 		try {
-			console.log('Mutation: login');
-			return this.memberService.login();
+			console.log('login');
+			console.log('LOGININPUT:', input);
+			return this.memberService.login(input);
 		} catch (err) {
-			console.log('ERROR, login:', err);
+			console.log('ERROR login', err);
 			throw new InternalServerErrorException(err);
 		}
 	}
