@@ -35,3 +35,10 @@ export class LoggingInterceptor implements NestInterceptor {
 		return JSON.stringify(context).slice(0, 75);
 	}
 }
+
+/** (1) Before - bu request
+ *
+ * Oraliqda Mutation ishka tushadi
+ *
+ * (2) After - bu response
+ */

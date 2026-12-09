@@ -17,6 +17,8 @@ import { T } from './libs/types/common.js';
 			playground: true,
 			uploads: false,
 			autoSchemaFile: true,
+			// formatError (Error Handling) - GraphQL da sodir bolgan ixtiyoriy xatolikni olib beradi,
+			// shu sabab GraphQL ni ichda tashkil qilyapmiz
 			formatError: (error: T) => {
 				const graphQLFormattedError = {
 					code: error?.extensions.code,

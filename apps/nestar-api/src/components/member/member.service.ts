@@ -5,18 +5,23 @@ import { Member } from '../../libs/dto/member/member.js';
 import { LoginInput, MemberInput } from '../../libs/dto/member/member.input.js';
 import { MemberStatus } from '../../libs/enums/member.enum.js';
 import { Message } from '../../libs/enums/common.enum.js';
+import { AuthService } from '../auth/auth.service.js';
 
 @Injectable()
 export class MemberService {
-	constructor(@InjectModel('Member') private readonly memberModel: Model<Member>) {}
+	constructor(
+		@InjectModel('Member') private readonly memberModel: Model<Member>,
+		private authService: AuthService,
+	) {}
 
 	public async signup(input: MemberInput): Promise<Member> {
-		// TODO: Hash Password
+		// Hashing Password
+		input.memberPassword = await this.authService.hashPassword(input.memberPassword);
 
 		try {
 			const result = await this.memberModel.create(input);
 
-			// TODO: Authentication via Token
+			// Authentication via Token
 
 			return result;
 		} catch (err) {
@@ -29,21 +34,21 @@ export class MemberService {
 	public async login(input: LoginInput): Promise<Member> {
 		try {
 			const { memberNick, memberPassword } = input;
-			const result = await this.memberModel.findOne({ memberNick: memberNick }).select('+memberPassword').exec();
+			const response = await this.memberModel.findOne({ memberNick: memberNick }).select('+memberPassword').exec();
 
-			if (!result || result.memberStatus === MemberStatus.DELETE) {
+			if (!response || response.memberStatus === MemberStatus.DELETE) {
 				throw new InternalServerErrorException(Message.NO_MEMBER_NICK);
-			} else if (result.memberStatus === MemberStatus.BLOCK) {
+			} else if (response.memberStatus === MemberStatus.BLOCK) {
 				throw new InternalServerErrorException(Message.BLOCKED_USER);
 			}
 
-			// BSCRYPT COMPARING PASSWORD
-
-			const isMatch = memberPassword === result.memberPassword;
+			// COMPARING PASSWORD
+			// //@ts-ignore
+			const isMatch = await this.authService.comparePasswords(input.memberPassword, response.memberPassword);
 
 			if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
 
-			return result;
+			return response;
 		} catch (err) {
 			console.log('ERROR on login service model', err);
 			throw new BadRequestException(err);
