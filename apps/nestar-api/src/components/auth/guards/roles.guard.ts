@@ -11,6 +11,7 @@ export class RolesGuard implements CanActivate {
 	) {}
 
 	//@ts-ignore
+	// kimlarga ruxsat berilishini [ @Roles(MemberType.ADMIN) ] qilib resolverda check qilib, osha typeni "roler" ga yuklab berypti
 	async canActivate(context: ExecutionContext | any): Promise<boolean> {
 		const roles = this.reflector.get<string[]>('roles', context.getHandler());
 		if (!roles) return true;
@@ -24,7 +25,7 @@ export class RolesGuard implements CanActivate {
 
 			const token = bearerToken.split(' ')[1],
 				authMember = await this.authService.verifyToken(token),
-				hasRole = () => roles.indexOf(authMember.memberType) > -1,
+				hasRole = () => roles.indexOf(authMember.memberType) > -1, // yuklagan "MemberType" togriligini check qiladi, akl xolsa pastdagi errorni beradi
 				hasPermission: boolean = hasRole();
 
 			if (!authMember || !hasPermission) throw new ForbiddenException(Message.ONLY_SPECIFIC_ROLES_ALLOWED);

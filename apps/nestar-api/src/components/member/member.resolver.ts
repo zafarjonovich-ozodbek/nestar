@@ -6,6 +6,9 @@ import { UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../auth/guards/auth.guard.js';
 import { AuthMember } from '../auth/decorators/authMember.decorator.js';
 import type { ObjectId } from 'mongoose';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { MemberType } from '../../libs/enums/member.enum.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
 
 @Resolver()
 export class MemberResolver {
@@ -34,10 +37,18 @@ export class MemberResolver {
 	}
 
 	@UseGuards(AuthGuard)
-	@Query(() => String) // Authenticated bolgan userning data'larini olish uchuun "CUSTOM PARAM DECORATOR"dan foydalanyapmiz
+	@Query(() => String)
 	public async checkAuth(@AuthMember('memberNick') memberNick: string): Promise<string> {
 		console.log('memberNick', memberNick);
 		return `Hi ${memberNick}`;
+	}
+
+	@Roles(MemberType.USER, MemberType.AGENT)
+	@UseGuards(RolesGuard)
+	@Query(() => String)
+	public async checkAuthRoles(@AuthMember() authMember: Member): Promise<string> {
+		console.log('Query: checkAuthRoles');
+		return `Hi ${authMember.memberNick}, you are ${authMember.memberType} (memberId: ${authMember._id})`;
 	}
 
 	@Query(() => String)
@@ -49,8 +60,12 @@ export class MemberResolver {
 	//** ADMIN */
 
 	//Authorization: ADMIN
-	@Mutation(() => Member)
-	public async getAllMembersByAdmin(@Args('input') input: LoginInput): Promise<string> {
+
+	@Roles(MemberType.ADMIN)
+	@UseGuards(RolesGuard)
+	@Mutation(() => String)
+	public async getAllMembersByAdmin(@AuthMember() authMember: Member): Promise<string> {
+		console.log('authMember.memberType:', authMember.memberType);
 		return this.memberService.getAllMembersByAdmin();
 	}
 
