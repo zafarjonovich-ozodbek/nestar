@@ -9,6 +9,7 @@ import type { ObjectId } from 'mongoose';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { MemberType } from '../../libs/enums/member.enum.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { MemberUpdate } from '../../libs/dto/member/member.update.js';
 
 @Resolver()
 export class MemberResolver {
@@ -29,14 +30,6 @@ export class MemberResolver {
 	}
 
 	@UseGuards(AuthGuard)
-	@Mutation(() => String) // Authenticated bolgan userning data'larini olish uchuun "CUSTOM PARAM DECORATOR"dan foydalanyapmiz
-	public async updateMember(@AuthMember('_id') memberId: ObjectId): Promise<string> {
-		// agar qaysidur "DATA"sigina kerak bolsa [ @AuthMember("data") data: type ] shunaqa qilsak boladi "Param"da
-		console.log('Mutation: updateMember');
-		return this.memberService.updateMember();
-	}
-
-	@UseGuards(AuthGuard)
 	@Query(() => String)
 	public async checkAuth(@AuthMember('memberNick') memberNick: string): Promise<string> {
 		console.log('memberNick', memberNick);
@@ -49,6 +42,18 @@ export class MemberResolver {
 	public async checkAuthRoles(@AuthMember() authMember: Member): Promise<string> {
 		console.log('Query: checkAuthRoles');
 		return `Hi ${authMember.memberNick}, you are ${authMember.memberType} (memberId: ${authMember._id})`;
+	}
+
+	@UseGuards(AuthGuard)
+	@Mutation(() => Member) // Authenticated bolgan userning data'larini olish uchuun "CUSTOM PARAM DECORATOR"dan foydalanyapmiz
+	public async updateMember(
+		@Args('input') input: MemberUpdate,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Member> {
+		// agar qaysidur "DATA"sigina kerak bolsa [ @AuthMember("data") data: type ] shunaqa qilsak boladi "Param"da
+		console.log('Mutation: updateMember'); //@ts-ignore
+		delete input._id;
+		return this.memberService.updateMember(memberId, input);
 	}
 
 	@Query(() => String)

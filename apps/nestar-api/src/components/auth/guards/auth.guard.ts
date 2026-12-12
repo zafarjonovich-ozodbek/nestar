@@ -21,7 +21,7 @@ export class AuthGuard implements CanActivate {
 
 			console.log('bearerToken:', bearerToken);
 			const token = bearerToken.split(' ')[1], // "TOKEN" 'Bearer' so'zi bilan keladi, "TOKEN"ni ozini ajratib olyapmiz
-				authMember = await this.authService.verifyToken(token); // verifyTokenda "TOKEN" yaroqliligini check qiladi, agar yaroqli bo'lsa "AuthGuards" orqali 'updateMember' ishka tushadi
+				authMember = await this.authService.verifyToken(token); // verifyTokenda "TOKEN" yaroqliligini check qiladi, agar yaroqli bo'lsa "MEMBER DATA"ni olib beradi
 			if (!authMember) throw new UnauthorizedException(Message.NOT_AUTHENTICATED);
 
 			console.log('memberNick[auth] =>', authMember.memberNick);

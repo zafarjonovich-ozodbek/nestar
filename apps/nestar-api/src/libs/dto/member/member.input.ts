@@ -2,6 +2,7 @@ import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsOptional, Length } from 'class-validator';
 import { MemberAuthType, MemberType } from '../../enums/member.enum.js';
 
+// Birinchin "SIGNUP" bolishda kiritiladigan datalar
 @InputType()
 export class MemberInput {
 	@IsNotEmpty()
@@ -27,6 +28,7 @@ export class MemberInput {
 	memberAuthType?: MemberAuthType;
 }
 
+//  "LOGIN" bolishda kiritiladigan datalar
 @InputType()
 export class LoginInput {
 	@IsNotEmpty()
