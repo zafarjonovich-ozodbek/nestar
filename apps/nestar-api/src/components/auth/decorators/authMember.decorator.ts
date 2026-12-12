@@ -1,5 +1,6 @@
+///
+//
 /** Customized Param Decorator */
-
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 
 export const AuthMember = createParamDecorator((data: string, context: ExecutionContext | any) => {

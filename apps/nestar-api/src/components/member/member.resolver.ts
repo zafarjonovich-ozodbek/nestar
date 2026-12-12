@@ -11,6 +11,7 @@ import { MemberType } from '../../libs/enums/member.enum.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { MemberUpdate } from '../../libs/dto/member/member.update.js';
 import { shapeIntoMongoObjectId } from '../../libs/config.js';
+import { WithoutGuard } from '../auth/guards/without.guard.js';
 
 @Resolver()
 export class MemberResolver {
@@ -57,15 +58,15 @@ export class MemberResolver {
 		return this.memberService.updateMember(memberId, input);
 	}
 
+	@UseGuards(WithoutGuard)
 	@Query(() => Member)
-	public async getMember(@Args('memberId') input: string): Promise<Member> {
+	public async getMember(@Args('memberId') input: string, @AuthMember('_id') memberId: ObjectId): Promise<Member> {
 		console.log('Query: getMember:');
 		const targetId = shapeIntoMongoObjectId(input);
-		return this.memberService.getMember(targetId);
+		return this.memberService.getMember(memberId, targetId);
 	}
 
 	//** ADMIN */
-
 	//Authorization: ADMIN
 
 	@Roles(MemberType.ADMIN)

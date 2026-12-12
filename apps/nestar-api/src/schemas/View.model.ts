@@ -3,6 +3,7 @@ import { ViewGroup } from '../libs/enums/view.enum.js';
 
 const ViewSchema = new Schema(
 	{
+		// Nimalarni View qila olishimiz
 		viewGroup: {
 			type: String,
 			enum: ViewGroup,
@@ -14,6 +15,7 @@ const ViewSchema = new Schema(
 			required: true,
 		},
 
+		// Kim tomosha qilyapti
 		memberId: {
 			type: Schema.Types.ObjectId,
 			required: true,
