@@ -11,8 +11,7 @@ import { PropertyService } from './property.service.js';
 
 @Resolver()
 export class PropertyResolver {
-	propertyService: any;
-	constructor(private readonly propertySchema: PropertyService) {}
+	constructor(private readonly propertyService: PropertyService) {}
 
 	@Roles(MemberType.AGENT)
 	@UseGuards(RolesGuard)
