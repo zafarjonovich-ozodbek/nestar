@@ -88,11 +88,12 @@ export class TotalCounter {
 	total: number;
 }
 
+// response sabab @ObjectType()
 @ObjectType()
 export class Members {
-	@Field(() => [Member])
+	@Field(() => [Member]) // response'da member []ni qayatsarish uchun
 	list: Member[];
 
 	@Field(() => [TotalCounter], { nullable: true })
-	metaCounter: TotalCounter[];
+	metaCounter: TotalCounter[]; // response'da "AGENT"lar SONI uchun
 }

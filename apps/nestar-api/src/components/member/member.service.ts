@@ -95,10 +95,10 @@ export class MemberService {
 		return targetMember;
 	}
 
-	public async getAgents(memberId: ObjectId, input: AgentsInquiry): Promise<Members> {
-		const { text } = input.search;
-		const match: T = { memberType: MemberType.AGENT, memberStatus: MemberStatus.ACTIVE };
-		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC };
+	public async getAgents(memberId: ObjectId, input: AgentsInquiry): Promise<Members> /* Member.ts => Members*/ {
+		const { text } = input.search; // qanday "SEARCH" qilishni qolga olyapmiz
+		const match: T = { memberType: MemberType.AGENT, memberStatus: MemberStatus.ACTIVE }; // ACTIVE AGENTS
+		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC }; // Default "SORT" mexanizmi
 
 		if (text) match.memberNick = { $regex: new RegExp(text, 'i') };
 		console.log('match:', match);
@@ -108,9 +108,10 @@ export class MemberService {
 				{ $match: match },
 				{ $sort: sort },
 				{
+					// FACET - 1ta Aggregate ichida birnechta "PIPELINE" xosil qilsak boladi
 					$facet: {
-						list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }],
-						metaCounter: [{ $count: 'total' }],
+						list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }], // 1- PIPELINE: paginationda 'SKIP' jarayoni
+						metaCounter: [{ $count: 'total' }], // 2- PIPELINE: umumit "AGENT"lar
 					},
 				},
 			])
@@ -118,7 +119,8 @@ export class MemberService {
 		console.log('result:', result);
 		if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
-		return result[0];
+		console.log('result:', result);
+		return result[0]; // nega [0]? Aggregateda datalar objectda qaytmaslik uchun
 	}
 
 	/** ADMIN */

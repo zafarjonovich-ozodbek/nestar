@@ -44,6 +44,7 @@ export class LoginInput {
 	memberPassword: string;
 }
 
+// Agentlarni 'TEXT' orqali "SEARCH" qilamiz
 @InputType()
 class AISearch {
 	@IsOptional()
@@ -53,27 +54,32 @@ class AISearch {
 
 @InputType()
 export class AgentsInquiry {
+	// PAGINATION
 	@IsNotEmpty()
 	@Min(1)
 	@Field(() => Int)
 	page: number;
 
+	// Xarbir PAGEda nechtaligi
 	@IsNotEmpty()
 	@Min(1)
 	@Field(() => Int)
 	limit: number;
 
+	// Qanday "SORT" qila olish
 	@IsOptional()
-	@IsIn(availableAgentSorts)
+	@IsIn(availableAgentSorts) // => config.ts
 	@Field(() => String, { nullable: true })
 	sort?: string;
 
+	// ASC va DESC
 	@IsOptional()
-	@Field(() => Direction, { nullable: true })
+	@Field(() => Direction, { nullable: true }) // => common.ts
 	direction?: Direction;
 
+	// TEXT orqali SEARCH qilamiz
 	@IsNotEmpty()
-	@Field(() => AISearch)
+	@Field(() => AISearch) // =>
 	search: AISearch;
 }
 

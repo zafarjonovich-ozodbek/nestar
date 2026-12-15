@@ -21,8 +21,9 @@ export enum Message {
 	SELF_SUBSCRIPTION_DENIED = 'Self subscription is denied!',
 }
 
+// Esending va Desending mantiqlari
 export enum Direction {
-	ASC = 1,
+	ASC = 1, // - => +
 	DESC = -1,
 }
 registerEnumType(Direction, { name: 'Direction' });
