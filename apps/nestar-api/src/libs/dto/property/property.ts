@@ -1,7 +1,7 @@
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import type { ObjectId } from 'mongoose';
 import { PropertyLocation, PropertyStatus, PropertyType } from '../../enums/property.enum.js';
-import { Member } from '../member/member.js';
+import { Member, TotalCounter } from '../member/member.js';
 
 // qaytadigan data
 @ObjectType()
@@ -81,4 +81,13 @@ export class Property {
 	/** From Aggregation */
 	@Field(() => Member, { nullable: true })
 	memberData?: Member;
+}
+
+@ObjectType()
+export class Properties {
+	@Field(() => [Property])
+	list: Property[];
+
+	@Field(() => [TotalCounter], { nullable: true })
+	metaCounter: TotalCounter[];
 }
