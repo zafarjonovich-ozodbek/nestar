@@ -62,7 +62,7 @@ export class PropertyInput {
 	@Field(() => Boolean, { nullable: true })
 	propertyRent?: boolean;
 
-	memberId?: ObjectId;
+	memberId?: ObjectId; // Frontendan kelmayapti: TYPESCRIPT xatoligini oldini olish uchun yozdik, "@Field' yozilmagani sabab frontentda talab qilinmaydi
 
 	@IsOptional()
 	@Field(() => Date, { nullable: true })
