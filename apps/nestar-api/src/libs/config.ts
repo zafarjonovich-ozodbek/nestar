@@ -2,10 +2,8 @@ import { ObjectId } from 'bson';
 
 // Agentlarni nima orqali "SORT" qila olisshni kirityapmiz
 export const availableAgentSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews', 'memberRank'];
-
 // Memberlarni nima orqali "SORT" qila olisshni kirityapmiz
 export const availableMemberSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews'];
-
 export const availableOptions = ['propertyBarter', 'propertyRent'];
 export const availablePropertySorts = [
 	'createdAt',
@@ -15,8 +13,8 @@ export const availablePropertySorts = [
 	'propertyRank',
 	'propertyPrice',
 ];
-
 export const availableBoardArticleSorts = ['createdAt', 'updatedAt', 'articleLikes', 'articleViews'];
+export const availableCommentSorts = ['createdAt, updatedAt'];
 
 // IMAGE CONFIGURATION (config.js)
 import { v4 as uuidv4 } from 'uuid';
@@ -27,11 +25,9 @@ export const getSerialForImage = (filename: string) => {
 	const ext = path.parse(filename).ext;
 	return uuidv4() + ext;
 };
-
 export const shapeIntoMongoObjectId = (target: any) => {
 	return typeof target === 'string' ? new ObjectId(target) : target;
 };
-
 export const lookupMember = {
 	$lookup: {
 		from: 'members',
