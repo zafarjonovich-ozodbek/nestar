@@ -58,7 +58,7 @@ export class BoardArticleResolver {
 	public async getBoardArticles(
 		@Args('input') input: BoardArticlesInquiry,
 		@AuthMember('_id') memberId: ObjectId,
-	): Promise<BoardArticle> {
+	): Promise<BoardArticles> {
 		console.log('MUTATION, getBoardArticles '); //@ts-ignore
 		return await this.boardArticleService.getBoardArticles(memberId, input);
 	}

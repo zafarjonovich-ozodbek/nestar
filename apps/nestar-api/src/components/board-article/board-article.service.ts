@@ -63,7 +63,7 @@ export class BoardArticleService {
 			// meLiked
 		}
 
-		//@ts-ignore
+		//@ts-ignore | // nega "null"? sababi memberning view +1 bolmasligi sabab, faqat memberDatani olib ishlatyapmiz
 		targetBoardArticle.memberData = await this.memberService.getMember(null, targetBoardArticle.memberId);
 		return targetBoardArticle;
 	}
@@ -93,7 +93,7 @@ export class BoardArticleService {
 	public async getBoardArticles(memberId: ObjectId, input: BoardArticlesInquiry): Promise<BoardArticles> {
 		const { articleCategory, text } = input.search;
 		const match: T = { articleStatus: BoardArticleStatus.ACTIVE };
-		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC };
+		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC }; // -1 => 1
 
 		if (articleCategory) match.articleCategory = articleCategory;
 		if (text) match.articleTitle = { $regex: new RegExp(text, 'i') };
@@ -113,7 +113,7 @@ export class BoardArticleService {
 							{ $limit: input.limit },
 							//meLiked
 							lookupMember,
-							{ $unwind: '$memberData' },
+							{ $unwind: '$memberData' }, // [leo] => leo
 						],
 						metaCounter: [{ $count: 'total' }],
 					},
@@ -126,6 +126,7 @@ export class BoardArticleService {
 		return result[0];
 	}
 
+	/**ADMIN */
 	public async getAllBoardArticlesByAdmin(input: AllBoardArticlesInquiry): Promise<BoardArticles> {
 		const { articleStatus, articleCategory } = input.search;
 		const match: T = {};
