@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { MemberSchema } from '../../schemas/Member.model.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { ViewModule } from '../view/view.module.js';
+import { LikeModule } from '../like/like.module.js';
 
 @Module({
 	imports: [
@@ -16,6 +17,7 @@ import { ViewModule } from '../view/view.module.js';
 		]),
 		AuthModule,
 		ViewModule,
+		LikeModule,
 	],
 	providers: [MemberResolver, MemberService],
 	exports: [MemberService],

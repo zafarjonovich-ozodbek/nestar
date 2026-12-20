@@ -56,7 +56,7 @@ export class MemberResolver {
 		@AuthMember('_id') memberId: ObjectId,
 	): Promise<Member> {
 		// agar qaysidur "DATA"sigina kerak bolsa [ @AuthMember("data") data: type ] shunaqa qilsak boladi "Param"da
-		console.log('Mutation: updateMember'); //@ts-ignore
+		//@ts-ignore
 		delete input._id;
 		return await this.memberService.updateMember(memberId, input);
 	}
@@ -77,6 +77,17 @@ export class MemberResolver {
 	): Promise<Members> /* Member.ts => Members*/ {
 		console.log('Query: getAgents'); //@ts-ignore
 		return await this.memberService.getAgents(memberId, input); // kim va nimani??
+	}
+
+	@UseGuards(AuthGuard)
+	@Mutation(() => Member)
+	public async likeTargetMember(
+		@Args('memberId') input: string,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Member> {
+		console.log('Mutation: likeTargetMember');
+		const likeRefId = shapeIntoMongoObjectId(input);
+		return await this.memberService.likeTargetMember(memberId, likeRefId);
 	}
 
 	//** ADMIN */
