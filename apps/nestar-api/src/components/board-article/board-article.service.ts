@@ -64,10 +64,14 @@ export class BoardArticleService {
 				targetBoardArticle.articleViews++;
 			}
 
-			// meLiked
+			// MeLiked
+			const likeInput = { memberId: memberId, likeRefId: articleId, likeGroup: LikeGroup.ARTICLE }; //@ts-ignore
+			targetBoardArticle.meLiked = await this.likeService.checkLikeExistence(likeInput);
+
+			// MeFollowed
 		}
 
-		//@ts-ignore | // nega "null"? sababi memberning view +1 bolmasligi sabab, faqat memberDatani olib ishlatyapmiz
+		//@ts-ignore | // Nega "null"?? Sababi "maqolaga +1 view" bolishi kerak, maqolani "yozgan member uchun" +1 view QO'SHILMASLIGI kerak
 		targetBoardArticle.memberData = await this.memberService.getMember(null, targetBoardArticle.memberId);
 		return targetBoardArticle;
 	}

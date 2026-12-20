@@ -2,6 +2,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { BoardArticleCategory, BoardArticleStatus } from '../../enums/board-article.enum.js';
 import { ObjectId } from 'mongoose';
 import { Member, TotalCounter } from '../member/member.js';
+import { MeLiked } from '../like/like.js';
 
 // QIYMAT QAYTARADI "@ObjectType()"
 @ObjectType()
@@ -43,9 +44,11 @@ export class BoardArticle {
 	updatedAt: Date;
 
 	/** from aggregation **/
-
 	@Field(() => Member, { nullable: true })
 	memberData?: Member;
+
+	@Field(() => [MeLiked], { nullable: true })
+	meLiked?: MeLiked[];
 }
 
 @ObjectType()

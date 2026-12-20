@@ -91,9 +91,15 @@ export class MemberService {
 
 			// increace memberView +1
 			if (newView) {
-				(await this.memberModel.findByIdAndUpdate(search, { $inc: { memberViews: 1 } }, { new: true }).exec(),
-					targetMember.memberViews++);
+				await this.memberModel.findByIdAndUpdate(search, { $inc: { memberViews: 1 } }, { new: true }).exec();
+				targetMember.memberViews++;
 			}
+
+			// MeLiked
+			const likeInput = { memberId: memberId, likeRefId: targetId, likeGroup: LikeGroup.MEMBER }; //@ts-ignore
+			targetMember.meLiked = await this.likeService.checkLikeExistence(likeInput);
+
+			// MeFollowed
 		}
 
 		return targetMember;

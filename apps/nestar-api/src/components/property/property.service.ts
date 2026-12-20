@@ -64,8 +64,11 @@ export class PropertyService {
 				await this.propertyStatsEditor({ _id: propertyId, targetKey: 'propertyViews', modifier: 1 });
 				targetProperty.propertyViews++;
 			}
+			// MeLiked
+			const likeInput = { memberId: memberId, likeRefId: propertyId, likeGroup: LikeGroup.PROPERTY }; //@ts-ignore
+			targetProperty.meLiked = await this.likeService.checkLikeExistence(likeInput);
 
-			// meLiked?
+			// MeFollowed
 		}
 
 		//@ts-ignore
@@ -123,6 +126,7 @@ export class PropertyService {
 
 		return result[0];
 	}
+
 	private shapeMatchQuery(match: T, input: PropertiesInquiry): void {
 		const {
 			memberId,
