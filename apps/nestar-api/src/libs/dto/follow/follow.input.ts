@@ -1,15 +1,15 @@
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsNotEmpty, IsOptional, Min } from 'class-validator';
-import { ObjectId } from 'mongoose';
+import type { ObjectId } from 'mongoose';
 
 @InputType()
 class FollowSearch {
 	@IsOptional()
-	@Field(() => String, { nullable: true }) //@ts-ignore
+	@Field(() => String, { nullable: true })
 	followingId?: ObjectId;
 
 	@IsOptional()
-	@Field(() => String, { nullable: true }) //@ts-ignore
+	@Field(() => String, { nullable: true })
 	followerId?: ObjectId;
 }
 
