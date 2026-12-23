@@ -14,6 +14,7 @@ import { LikeInput } from '../../libs/dto/like/like.input.js';
 import { LikeGroup } from '../../libs/enums/like.enum.js';
 import { LikeService } from '../like/like.service.js';
 import { Follower, Following, MeFollowed } from '../../libs/dto/follow/follow.js';
+import { lookupAuthMemberLiked } from '../../libs/config.js';
 
 @Injectable()
 export class MemberService {
@@ -126,10 +127,13 @@ export class MemberService {
 				{ $match: match },
 				{ $sort: sort },
 				{
-					// FACET - 1ta Aggregate ichida birnechta "PIPELINE" xosil qilsak boladi
 					$facet: {
-						list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }], // 1- PIPELINE: paginationda 'SKIP' jarayoni
-						metaCounter: [{ $count: 'total' }], // 2- PIPELINE: umumit "AGENT"lar
+						list: [
+							{ $skip: (input.page - 1) * input.limit }, //
+							{ $limit: input.limit },
+							lookupAuthMemberLiked(memberId),
+						],
+						metaCounter: [{ $count: 'total' }],
 					},
 				},
 			])
