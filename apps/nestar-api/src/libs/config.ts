@@ -31,29 +31,36 @@ export const shapeIntoMongoObjectId = (target: any) => {
 	return typeof target === 'string' ? new ObjectId(target) : target;
 };
 
+// ASOSIY MAQSAD: login qilgan member qaysi obyektlarga like bosganini aniqlash(member, property, article)
 export const lookupAuthMemberLiked = (memberId: T, targetRefId: string = '$_id') => {
 	return {
 		$lookup: {
-			from: 'likes',
+			from: 'likes', // dan qidiradi
+
+			// Local Variable'lar: faqat "memberId" tegishli likelarni ajratishimiz kerak.
 			let: {
-				localLikeRefId: targetRefId,
-				localMemberId: memberId,
-				localMyFavorite: true,
+				localLikeRefId: targetRefId, //Like bosilgan Object ning IDsi
+				localMemberId: memberId, //Login qilgan odamning IDsi
+				localMyFavorite: true, //Agar like topilsa, natijaga qo‘shish uchun true qiymatini tayyorlab qo‘yadi.
 			},
 			pipeline: [
 				{
+					// Filter qiladi
 					$match: {
+						// Aggregation expression orqali solishtirish imkonini beradi: Local Variable dagi
 						$expr: {
+							// $eq(solishtirish): 1) rostdan shu "Object"ga like bosilganmi?? | 2) rostdan o'sha "memberId" orqali like bosilganmi??
 							$and: [{ $eq: ['$likeRefId', '$$localLikeRefId'] }, { $eq: ['$memberId', '$$localMemberId'] }],
 						},
 					},
 				},
 				{
+					//Qaysi datalarni olib qolish, qaysilarini olib tashlashni belgilash.
 					$project: {
-						_id: 0,
-						memberId: 1,
-						likeRefId: 1,
-						myFavorite: '$$localMyFavorite',
+						_id: 0, //Like collectiondagi ID ni olib tashla.
+						memberId: 1, //Kim like bosganini olib qol.
+						likeRefId: 1, //Qaysi Objectga like bosilganini olib qol.
+						myFavorite: '$$localMyFavorite', //Yangi myFavorite maydonini yarat va let ichidagi true qiymatini ber.
 					},
 				},
 			],
@@ -66,6 +73,7 @@ interface LookupAuthMemberFollowed {
 	followerId: T;
 	followingId: string;
 }
+//login qilgan member boshqa memberga follow bosganmi yoki yo‘qmi, shuni aniqlaydi.
 export const lookupAuthMemberFollowed = (input: LookupAuthMemberFollowed) => {
 	const { followerId, followingId } = input;
 	return {

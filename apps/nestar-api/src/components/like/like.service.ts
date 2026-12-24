@@ -45,6 +45,7 @@ export class LikeService {
 		return result ? [{ memberId: memberId, likeRefId: likeRefId, myFavorite: true }] : [];
 	}
 
+	// ASOSIY MAQSAD: Login qilgan member like bosgan propertylar to'plamini olib berish.
 	public async getFavoriteProperties(memberId: ObjectId, input: OrdinaryInquiry): Promise<Properties> {
 		const { page, limit } = input;
 		const match: T = { likeGroup: LikeGroup.PROPERTY, memberId: memberId };
@@ -67,7 +68,7 @@ export class LikeService {
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
-							lookupFavorite,
+							lookupFavorite, // favoriteProperty.memberData
 							{ $unwind: '$favoriteProperty.memberData' },
 						],
 						metaCounter: [{ $count: 'total' }],
@@ -77,8 +78,7 @@ export class LikeService {
 			.exec();
 
 		const result: Properties = { list: [], metaCounter: data[0].metaCounter }; //@ts-ignore
-		result.list = data[0].list.map((ele) => ele.favoriteProperty);
-
+		result.list = data[0].list.map((ele) => ele.favoriteProperty); // Like boskan Objectlar ichidan aynan property ni tanlab olib beradi
 		return result;
 	}
 }
