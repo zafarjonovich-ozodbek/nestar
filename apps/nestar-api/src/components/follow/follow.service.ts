@@ -83,7 +83,10 @@ export class FollowService {
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
 							lookupAuthMemberLiked(memberId, '$followingId'),
-							lookupAuthMemberFollowed({ followerId: memberId, followingId: '$followingId' }),
+							lookupAuthMemberFollowed({
+								followerId: memberId, //memberId - kuzaatayotkan odam
+								followingId: '$followingId', // followingId - target
+							}),
 							lookupFollowingData,
 							{ $unwind: '$followingData' },
 						],
@@ -114,7 +117,10 @@ export class FollowService {
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
 							lookupAuthMemberLiked(memberId, '$followerId'),
-							lookupAuthMemberFollowed({ followerId: memberId, followingId: '$followerId' }),
+							lookupAuthMemberFollowed({
+								followerId: memberId, //memberId - kuzatayotkan odam
+								followingId: '$followerId', //  followingId - target | $followerId - targetning followerlari
+							}),
 							lookupFollowerData,
 							{ $unwind: '$followerData' },
 						],
