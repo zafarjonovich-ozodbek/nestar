@@ -55,6 +55,7 @@ export class LikeService {
 				{ $match: match },
 				{ $sort: { updatedAt: -1 } },
 				{
+					//Vazifasi — like bosilgan propertyning ma’lumotlarini olib kelish.
 					$lookup: {
 						from: 'properties',
 						localField: 'likeRefId',
@@ -65,6 +66,7 @@ export class LikeService {
 				{ $unwind: '$favoriteProperty' },
 				{
 					$facet: {
+						// Vazifasi — propertyni yaratgan agentning ma’lumotlarini olib kelish.
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },

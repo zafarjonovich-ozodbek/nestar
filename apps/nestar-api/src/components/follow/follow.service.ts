@@ -82,7 +82,7 @@ export class FollowService {
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
-							lookupAuthMemberLiked(memberId, '$followingId'),
+							lookupAuthMemberLiked(memberId, '$followingId'), // memberId — kim like bosgan? | '$followingId' — kimga like bosgan? (nega "_id" emas? - Sabab: _id bersak following ga like boskan bolipmqoladi, lekn followingga emas followingUser ga like bosiladi)
 							lookupAuthMemberFollowed({
 								followerId: memberId, //memberId - kuzaatayotkan odam
 								followingId: '$followingId', // followingId - target
