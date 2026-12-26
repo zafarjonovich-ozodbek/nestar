@@ -23,7 +23,7 @@
 		"nestar-batch": {
 			"type": "application",
 			"root": "apps/nestar-batch",
-			"entryFile": "main.js",
+			"entryFile": "main",
 			"sourceRoot": "apps/nestar-batch/src",
 			"compilerOptions": {
 				"tsConfigPath": "apps/nestar-batch/tsconfig.app.json"

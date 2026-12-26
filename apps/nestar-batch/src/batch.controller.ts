@@ -10,7 +10,7 @@ export class BatchController {
 
 	@Timeout(1000)
 	handleTimeout() {
-		this.logger.debug('BATCH seerver READY');
+		this.logger.debug('BATCH server READY');
 	}
 
 	@Cron('00 00 01 * * *', { name: BATCH_ROLLBACK })
