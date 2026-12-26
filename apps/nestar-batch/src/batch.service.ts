@@ -2,7 +2,19 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class BatchService {
+	public async batchRollback(): Promise<void> {
+		console.log('BatchRollBack');
+	}
+
+	public async batchProperties(): Promise<void> {
+		console.log('batchProperties');
+	}
+
+	public async batchAgents(): Promise<void> {
+		console.log('batchAgents');
+	}
+
 	getHello(): string {
-		return 'Hello nestar-batch api!';
+		return 'Welcome to Nestar Batch server!';
 	}
 }
